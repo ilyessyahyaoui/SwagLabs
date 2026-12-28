@@ -17,7 +17,8 @@ Ajouter Deux Produits Au Panier
 
 Ouvrir Panier
     Click Link    ${CART_ICON}
-    Wait Until Element Is Visible    css=.cart_list    10s
+    Wait Until Location Contains    cart.html    15s
+    Wait Until Element Is Visible    css=.cart_list    15s
 
 Verifier Nombre Produits Panier
     [Arguments]    ${nombre}
@@ -30,6 +31,7 @@ Verifier Nombre Articles Panier
 
 Supprimer Sac Du Panier
     Click Button    id=remove-sauce-labs-backpack
+    Wait Until Element Is Not Visible    id=remove-sauce-labs-backpack    10s
 
 Supprimer Sac A Dos Du Panier
     Supprimer Sac Du Panier

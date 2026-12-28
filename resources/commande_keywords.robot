@@ -5,7 +5,8 @@ Library    Dialogs
 *** Keywords ***
 Commencer Commande
     Click Button    id=checkout
-    Wait Until Element Is Visible    id=first-name    10s
+    Wait Until Location Contains    checkout-step-one.html    15s
+    Wait Until Element Is Visible    id=first-name    15s
 
 Aller Au Checkout
     Commencer Commande

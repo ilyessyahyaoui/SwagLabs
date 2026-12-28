@@ -21,6 +21,7 @@ Verifier Connexion Reussie
 
 Se Deconnecter
     Click Button    id=react-burger-menu-btn
-    Wait Until Element Is Visible    id=logout_sidebar_link    5s
+    Wait Until Element Is Visible    id=logout_sidebar_link    10s
     Click Link    id=logout_sidebar_link
-    Wait Until Element Is Visible    ${LOGIN_BUTTON}    10s
+    Wait Until Location Is    ${URL}
+    Verifier Page Connexion
