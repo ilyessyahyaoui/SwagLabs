@@ -1,5 +1,6 @@
 *** Settings ***
 Resource    keywords.robot
+Library    Dialogs
 
 *** Keywords ***
 Commencer Commande
@@ -19,6 +20,7 @@ Remplir Informations Commande
 
 Continuer Commande
     Click Button    id=continue
+    #Pause Execution    Vérifie la page avant de continuer
     Wait Until Element Is Visible    ${FINISH_BUTTON}    10s
 
 Valider Commande
