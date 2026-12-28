@@ -1,0 +1,47 @@
+
+name: Robot Framework Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  robot-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dependances
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Executer les tests Robot Framework
+        env:
+          URL: https://www.saucedemo.com/
+          BROWSER: chrome
+          STANDARD_USER: standard_user
+          LOCKED_USER: locked_out_user
+          PASSWORD: secret_sauce
+          FIRST_NAME: Test
+          LAST_NAME: Robot
+          POSTAL_CODE: "44000"
+        run: |
+          xvfb-run -a robot -d results tests/
+
+      - name: Publier les rapports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-test-results
+          path: results/
