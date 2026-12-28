@@ -1,3 +1,6 @@
+# SwagLabs
+Projet de formation QA Automation avec Robot Framework
+
 # Robot_Formation_SwagLabs
 
 Projet de formation Robot Framework basé sur le site Swag Labs : https://www.saucedemo.com/
