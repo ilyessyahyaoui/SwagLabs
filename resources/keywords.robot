@@ -15,7 +15,7 @@ ${FINISH_BUTTON}       id=finish
 *** Keywords ***
 Ouvrir Swag Labs
     Open Browser    ${URL}    ${BROWSER}
-    Maximize Browser Window
+    Set Window Size    1920    1080
     Wait Until Element Is Visible    ${LOGIN_BUTTON}    10s
 
 Fermer Navigateur
